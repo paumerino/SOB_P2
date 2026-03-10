@@ -1,0 +1,345 @@
+/* --- VARIABLES GLOBALS --- */
+:root {
+    --bg-color: #f4f4f4;
+    --card-bg: #ffffff;
+    --primary-color: #333;
+    --accent-color: #007bff;
+    --accent-bg: rgba(0, 123, 255, 0.1);
+    --text-color: #333;
+    --text-muted: #666;
+    --border-color: #ddd;
+    --danger-color: #d9534f;
+    --border-radius: 8px;
+}
+
+
+/* --- COS DE LA PÀGINA --- */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    margin: 0;
+    padding: 0;
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+
+/* --- BARRA SUPERIOR --- */
+.navbar {
+    background-color: var(--primary-color) !important;
+    color: white;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+}
+
+
+/* --- BOTONS BARRA SUPERIOR --- */
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;  /* espai entre botons */
+}
+
+.nav-btn {
+    background-color: #555; /* gris fosc */
+    color: white !important; /* text blanc (forçat amb !important) */
+    padding: 8px 16px;
+    border-radius: 4px;
+    text-decoration: none !important;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.2s ease-in-out;
+    border: 1px solid transparent;
+    display: inline-flex;
+    align-items: center;
+}
+
+.nav-btn:hover {
+    background-color: #777; /* gris més clar quan passem ratolí per damunt */
+    transform: translateY(-2px); /* petit efecte de moviment (elevació) */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* Opció: Color diferent botó "Sortir" per destacar */
+.nav-btn.logout {
+    background-color: #d9534f;
+}
+.nav-btn.logout:hover {
+    background-color: #c9302c;
+}
+
+/* logotips */
+.logo, .logo a {
+    color: white;
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+#auth-section, #auth-section a {
+    color: white;
+    text-decoration: none;
+    font-size: 0.95rem;
+}
+
+#auth-section a:hover {
+    text-decoration: underline;
+}
+
+
+/* --- FILTRES --- */
+.filters {
+    background: white;
+    padding: 20px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.filters select {
+    padding: 10px 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+    min-width: 200px;
+}
+
+
+/* --- GRAELLA DE MODELS (GRID) --- */
+main {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.models-grid {
+    display: grid;
+    /* Crea columnes automàtiques (3x3). Mínim 300px per targeta. */
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); 
+    gap: 25px;
+}
+
+
+/* --- TARGETA DELS MODELS PRINCIPALS (CARD) --- */
+.model-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);     /* efecte elevació */
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+}
+
+.model-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+}
+
+
+/* --- CAPÇALERA DE LA TARGETA DELS MODELS (LOGO + NOM + CANDADO) --- */
+.card-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.provider-logo {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    border-radius: 6px;
+    margin-right: 15px;
+    background-color: transparent;
+    border: 1px solid #f0f0f0;
+}
+
+.model-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin: 0;
+    flex-grow: 1;
+}
+
+
+/* ICONA PRIVAT (CANDADO) */
+.private-icon {
+    font-size: 1.2rem;
+    color: var(--danger-color);
+}
+
+.description {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    flex-grow: 1;   /* empeny els badges cap a baix */
+}
+
+
+/* ETIQUETA TIPUS PASTILLA (CAPACITATS) */
+.badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 50px;    /* forma de pastilla (arrodonit i llarg) */
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent-color);
+    background-color: var(--accent-bg);
+    border: 1px solid var(--accent-color);
+}
+
+
+/* --- PÀGINA DE MODEL ESPECÍFIC --- */
+.detail-container {
+    background: white;
+    padding: 40px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.detail-container .card-header .provider-logo {
+    width: 80px;
+    height: 80px;
+    border: none;
+}
+
+.specs-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;     /* dues columnes */
+    gap: 10px 30px;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.spec-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 10px;
+    border-bottom: 1px solid #eee;
+    transition: background-color 0.2s;
+}
+
+.spec-item:hover {
+    background-color: #f1f8ff;
+    border-radius: 4px;
+}
+
+.spec-label { color: var(--text-muted); }
+.spec-value { font-weight: bold; text-align: right; }
+
+
+/* --- PÀGINA LOGIN --- */
+.login-container {
+    max-width: 400px;
+    margin: 60px auto;
+    background: white;
+    padding: 40px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.login-container h2 {
+    color: #555;
+    margin-bottom: 30px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    position: relative;     /* clau per posicionar els icones a dins */
+}
+
+/* deixar espai a l'esquerra per l'icona de usuari i candado */
+.form-control {
+    width: 100%;
+    padding: 12px 12px 12px 40px;   /* 40px a l'esquerra per deixar lloc a les icones */
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+    background-color: #fafafa;
+    box-sizing: border-box;
+}
+
+.form-control:focus {
+    border-color: var(--accent-color);
+    background-color: white;
+    outline: none;
+}
+
+.btn-login {
+    width: 100%;
+    padding: 12px;
+    background-color: #333;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    margin-top: 10px;
+}
+
+.btn-login:hover {
+    background-color: #000;
+}
+
+
+/* --- MISSATGES D'ALERTA --- */
+.alert-box {
+    padding: 15px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;  /* espai entre icona y text */
+    animation: fadeIn 0.5s;
+}
+
+.alert-danger {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+/* animació per a que aparegui suaument */
+/* ho fem servir als missatges d'alertes */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+
+/* --- BOTÓ PER TORNAR AL CATÀLEG (PER MODELS) --- */
+.btn-secondary {
+    display: inline-block;
+    background-color: #6c757d;  /* gris neutre (diferent al de la barra superior) */
+    color: white;
+    padding: 10px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 30px;
+    transition: background-color 0.2s;
+}
+
+.btn-secondary:hover {
+    background-color: #5a6268;
+    color: white;
+}
